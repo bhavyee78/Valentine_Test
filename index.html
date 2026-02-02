@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💖</title>
+    <style>
+        /* ============================================
+           CSS STYLES - Valentine Proposal Website
+           ============================================ */
+
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Main body with gradient background */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background animation */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s ease-in infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main content container */
+        .container {
+            text-align: center;
+            padding: 40px;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Main heading with bounce animation */
+        .heading {
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Button container */
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Base button styles */
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Yes button - Green and inviting */
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #ff3366);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(255, 51, 102, 0.4);
+        }
+
+        /* No button - Will run away! */
+        .btn-no {
+            background: linear-gradient(135deg, #a8a8a8, #888888);
+            color: white;
+            position: relative;
+        }
+
+        /* Confetti canvas - covers entire screen */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Success message container - hidden by default */
+        .success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Success message text */
+        .success-message {
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            color: #d63384;
+            margin-bottom: 30px;
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(-3deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        /* Dancing cat container */
+        .dancing-cat {
+            font-size: 150px;
+            animation: dance 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes dance {
+            0% {
+                transform: translateY(0) rotate(-10deg) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) rotate(0deg) scale(1.05);
+            }
+            100% {
+                transform: translateY(0) rotate(10deg) scale(1);
+            }
+        }
+
+        /* Extra hearts around the cat */
+        .celebration-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 40px;
+        }
+
+        .celebration-hearts span {
+            animation: heartPop 0.6s ease-in-out infinite;
+        }
+
+        .celebration-hearts span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .celebration-hearts span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes heartPop {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Cute subtitle */
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e75480;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+
+            .dancing-cat {
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main content container -->
+    <div class="container">
+        <!-- Question section - shown initially -->
+        <div class="question-section" id="question-section">
+            <h1 class="heading">Will you be my Valentine? 💖</h1>
+            <div class="buttons">
+                <button class="btn btn-yes" id="yes-btn">Yes 💘</button>
+                <button class="btn btn-no" id="no-btn">No 🙅‍♂️</button>
+            </div>
+        </div>
+
+        <!-- Success section - shown after clicking Yes -->
+        <div class="success-container" id="success-container">
+            <h1 class="success-message">Yay! You're my Valentine 💕🐱</h1>
+            <div class="dancing-cat">😺</div>
+            <div class="celebration-hearts">
+                <span>💖</span>
+                <span>💕</span>
+                <span>💗</span>
+            </div>
+            <p class="subtitle">I'm so happy! 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================
+           JAVASCRIPT - Valentine Proposal Website
+           ============================================ */
+
+        // ========== DOM Elements ==========
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const questionSection = document.getElementById('question-section');
+        const successContainer = document.getElementById('success-container');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        const heartsBg = document.getElementById('hearts-bg');
+
+        // ========== Floating Hearts Background ==========
+        // Creates romantic floating hearts in the background
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💓', '❤️', '💘'];
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        // ========== No Button - Run Away Logic ==========
+        // Makes the No button impossible to click by moving it away
+        function moveNoButton() {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Calculate safe boundaries (keeping button fully visible)
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+
+            // Generate random position within viewport
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            // Apply position styles
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'none'; // Instant movement
+        }
+
+        // Move button on hover and touch
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // ========== Confetti Animation System ==========
+        // Canvas-based confetti using particle system
+
+        let confettiParticles = [];
+        let animationId = null;
+
+        // Resize canvas to match window
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        // Confetti particle class
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 10 + 5;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 4 - 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+
+                // Bright, festive colors
+                const colors = [
+                    '#ff6b9d', '#ff3366', '#ff69b4', '#ff1493',
+                    '#ffd700', '#ff6347', '#00ff7f', '#87ceeb',
+                    '#dda0dd', '#f0e68c', '#ff4500', '#9370db'
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            // Update particle position
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                // Add slight wobble
+                this.speedX += Math.random() * 0.4 - 0.2;
+            }
+
+            // Draw particle on canvas
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+                ctx.restore();
+            }
+        }
+
+        // Launch confetti animation
+        function launchConfetti() {
+            resizeCanvas();
+            confettiParticles = [];
+
+            // Create 200 confetti particles
+            for (let i = 0; i < 200; i++) {
+                confettiParticles.push(new ConfettiParticle());
+            }
+
+            animateConfetti();
+        }
+
+        // Animation loop for confetti
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiParticles.forEach((particle, index) => {
+                particle.update();
+                particle.draw();
+
+                // Remove particles that fall off screen
+                if (particle.y > canvas.height) {
+                    confettiParticles.splice(index, 1);
+                }
+            });
+
+            // Continue animation if particles remain
+            if (confettiParticles.length > 0) {
+                animationId = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        // ========== Yes Button Click Handler ==========
+        // Triggers celebration when Yes is clicked
+        yesBtn.addEventListener('click', () => {
+            // Hide question, show success
+            questionSection.style.display = 'none';
+            successContainer.style.display = 'flex';
+
+            // Launch the confetti!
+            launchConfetti();
+
+            // Play a little sound (optional - creates a simple beep)
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Audio not supported, that's okay!
+                console.log('Audio not available');
+            }
+        });
+
+        // ========== Window Resize Handler ==========
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+
+            // Reset No button position if it's been moved
+            if (noBtn.style.position === 'fixed') {
+                moveNoButton();
+            }
+        });
+
+        // ========== Initialize ==========
+        // Start everything when page loads
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+            resizeCanvas();
+        });
+    </script>
+</body>
+</html>
